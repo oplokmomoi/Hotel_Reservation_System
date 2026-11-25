@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# Environments
+venv/
+backend/venv/
+env/
+
+# Database
+db.sqlite3
+
+# Frontend
+frontend/node_modules/
+frontend/package-lock.json
+frontend/package.jsonz
