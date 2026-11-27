@@ -1,0 +1,240 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    scroll-behavior: smooth;
+}
+
+/*colors*/
+:root {
+    --primary-color: #791A1A;
+    --secondary-color: #D6A83F;
+    --background-color: #FFF8E9;
+    --text-color: #292421;
+    --white-color: #FFFFFF;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 8%;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo-link {
+    color: var(--secondary-color);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--white-color);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+
+section {
+    min-height: 60vh;
+    padding: 100px 8% 60px;
+    scroll-margin-top: 70px;
+}
+
+
+#home {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(40, 10, 10, 0.65),
+        rgba(40, 10, 10, 0.65)),
+        url("hotel_background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    color: var(--white-color);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#home h1 {
+    font-size: 55px;
+    color: var(--secondary-color);
+}
+
+#home p {
+    max-width: 750px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* BOOKING */
+#booking {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--white-color);
+    border-radius: 12px;
+    color: var(--text-color);
+}
+
+#booking h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+.btn {
+    grid-column: 1 / -1;
+    padding: 13px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+
+section h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.room-card {
+    background-color: var(--white-color);
+    padding: 30px;
+    border-radius: 10px;
+    border-bottom: 4px solid var(--secondary-color);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+}
+
+.room-card h3 {
+    color: var(--primary-color);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 30px;
+    text-align: center;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    #home h1 {
+        font-size: 35px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+}
