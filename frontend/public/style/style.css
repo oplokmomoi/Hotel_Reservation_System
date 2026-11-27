@@ -83,7 +83,7 @@ section {
     background:
         linear-gradient(rgba(40, 10, 10, 0.65),
         rgba(40, 10, 10, 0.65)),
-        url("hotel_background.jpg");
+        url("/public/assets/hotel_background.jpg");
 
     background-size: cover;
     background-position: center;
