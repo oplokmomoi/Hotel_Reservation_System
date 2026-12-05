@@ -5,10 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="/public/style/style.css">
-
-    <!-- i comment out lang sa ni gaww -->
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../public/style/style.css">
 
     <title>IT NIZITION | Hotel Reservation</title>
 </head>
@@ -28,213 +25,297 @@
         </nav>
     </header>
 
-   <main>
+    <main>
 
-    <section id="home">
-        <div class="text">
-            <h1>Welcome to IT NIZITION</h1>
+
+        <section id="home">
+            <div class="text">
+                <h1>Welcome to IT NIZITION</h1>
+                <h2>Booking Hotel Rooms Made Easy in Just a Few Clicks</h2>
+
+                <p>
+                    We provide a seamless and convenient way
+                    to book hotel rooms online.
+                </p>
+
+            </div>
+
+            <div class="intro">
+                <h1>A WORLD OF COMFORT</h1>
+
+                <p>
+                    Welcome to IT NIZITION, where comfort meets
+                    elegance. We provide exceptional hospitality,
+                    relaxing accommodations, and convenient
+                    hotel reservation services for every guest.
+                </p>
+
+                <p>
+                    Whether you are traveling for leisure or
+                    business, IT NIZITION offers a comfortable
+                    and memorable stay.
+                </p>
+            </div>
+
+            <div class="hotel-container">
+
+                <div class="hotel-card">
+
+                    <img src="../public/assets/hotel_background.jpg" alt="IT NIZITION Hotel">
+
+                    <div class="hotel-info">
+
+                        <h2>IT NIZITION</h2>
+
+                        <p>
+                            Discover comfort, luxury, and
+                            exceptional hospitality.
+                        </p>
+
+                        <a href="#booking" class="visit-btn">
+                            Visit IT NIZITION
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="booking">
+
+            <h2>Book Your Stay with Confidence</h2>
+
+            <p class="booking-intro">
+                Pick your guests and dates, then choose the room you like best.
+            </p>
+
+            <form id="searchForm" class="search" action="rooms.html" method="get">
+
+                <div class="search-tabs">
+
+                    <button type="button" class="tab" id="guestsTab" aria-expanded="false">
+                        <span class="tab-icon">👤</span>
+                        <span>
+                            <strong>Guests</strong>
+                            <small id="guestsLabel">1 adult, 0 children</small>
+                        </span>
+                    </button>
+
+                    <button type="button" class="tab" id="checkinTab">
+                        <span class="tab-icon">📅</span>
+                        <span>
+                            <strong>Check-in</strong>
+                            <small id="checkinLabel">Select date</small>
+                        </span>
+                    </button>
+
+                    <button type="button" class="tab" id="checkoutTab">
+                        <span class="tab-icon">📅</span>
+                        <span>
+                            <strong>Check-out</strong>
+                            <small id="checkoutLabel">Select date</small>
+                        </span>
+                    </button>
+
+                    <button type="submit" class="search-btn">Search</button>
+
+                </div>
+
+                <!-- GUESTS POPUP -->
+                <div class="guests-pop" id="guestsPop" hidden>
+                    <h3>Guests</h3>
+
+                    <div class="pop-row">
+                        <span>Adults <small>Ages 13 and up</small></span>
+                        <div class="counter">
+                            <button type="button" data-who="adults" data-delta="-1" aria-label="Fewer adults">−</button>
+                            <span id="adultsCount">1</span>
+                            <button type="button" data-who="adults" data-delta="1" aria-label="More adults">+</button>
+                        </div>
+                    </div>
+
+                    <div class="pop-row">
+                        <span>Children <small>Ages 0 to 12</small></span>
+                        <div class="counter">
+                            <button type="button" data-who="children" data-delta="-1"
+                                aria-label="Fewer children">−</button>
+                            <span id="childrenCount">0</span>
+                            <button type="button" data-who="children" data-delta="1"
+                                aria-label="More children">+</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="done-btn" id="guestsDone">Done</button>
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="calendar-panel" id="calendarPanel" hidden>
+
+                    <div class="cal-top">
+                        <button type="button" class="cal-nav" id="prevMonth" aria-label="Previous month">‹</button>
+                        <p class="cal-hint" id="calHint">Pick your check-in date.</p>
+                        <button type="button" class="cal-nav" id="nextMonth" aria-label="Next month">›</button>
+                    </div>
+
+                    <div class="months" id="months"></div>
+
+                    <div class="cal-bottom">
+                        <span id="calSummary"></span>
+                        <button type="button" class="clear-btn" id="clearDates">Clear dates</button>
+                    </div>
+
+                </div>
+
+                <input type="hidden" name="adults" id="adultsValue" value="1">
+                <input type="hidden" name="children" id="childrenValue" value="0">
+                <input type="hidden" name="checkin" id="checkinValue">
+                <input type="hidden" name="checkout" id="checkoutValue">
+
+            </form>
+
+        </section>
+
+
+        <section id="about">
+
+            <h2>About IT NIZITION</h2>
 
             <p>
-                We provide a seamless and convenient way
-                to book hotel rooms online.
-            </p>
-            <div class="controls">
-            <!-- Your icons go here -->
-        </div>
-
-        <div class="container">
-            <h1>
-                Booking Hotel Rooms Made Easy
-                in Just a Few Clicks
-            </h1>
-
-            <p>
-                We provide a seamless and convenient way
-                to book hotel rooms online.
+                IT NIZITION provides comfortable accommodation
+                and convenient hotel reservation services.
+                We aim to give every guest a relaxing and
+                memorable experience.
             </p>
 
-            <a href="#booking" class="btn">Book Now</a>
-        </div>
+        </section>
 
-    </section>
+        <section id="rooms">
 
-    <section id="booking">
+            <h2>Our Room Types</h2>
 
-        <h2>Book Your Stay with Confidence</h2>
+            <div class="room-container">
 
-        <form id="bookingForm" class="form" method="get">
+                <div class="room-card">
+                    <h3>Standard Room</h3>
+                    <p>Simple and comfortable accommodation.</p>
+                </div>
 
-            <label for="in">Check In:</label>
-            <input type="date" id="in" required>
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>Extra space and additional comfort.</p>
+                </div>
 
-            <label for="out">Check Out:</label>
-            <input type="date" id="out" required>
+                <div class="room-card">
+                    <h3>Family Room</h3>
+                    <p>Perfect for families and group stays.</p>
+                </div>
 
-            <label for="guests">Guests:</label>
-            <select id="guests">
-                <option value="1">1 Guest</option>
-                <option value="2">2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4">4 Guests</option>
-            </select>
+                <div class="room-card">
+                    <h3>Executive Suite</h3>
+                    <p>Premium accommodation and luxury.</p>
+                </div>
 
-            <label for="rooms">Rooms:</label>
-            <select id="rooms">
-                <option value="1">1 Room</option>
-                <option value="2">2 Rooms</option>
-                <option value="3">3 Rooms</option>
-                <option value="4">4 Rooms</option>
-            </select>
-
-            <button type="submit" class="btn" >
-                Check Availability
-            </button>
-           
-            <p id="bookingMessage"></p>
-
-        </form>
-
-    </section>
-
-
-    <section id="about">
-       
-         <h2>About IT NIZITION</h2>
-
-        <p>
-            IT NIZITION provides comfortable accommodation
-            and convenient hotel reservation services.
-            We aim to give every guest a relaxing and
-            memorable experience.
-        </p>
-
-    </section>
-
-    <section id="rooms">
-
-        <h2>Our Room Types</h2>
-
-        <div class="room-container">
-
-            <div class="room-card">
-                <h3>Standard Room</h3>
-                <p>Simple and comfortable accommodation.</p>
             </div>
 
-            <div class="room-card">
-                <h3>Deluxe Room</h3>
-                <p>Extra space and additional comfort.</p>
+        </section>
+
+        <section id="ratings">
+
+            <h2>Highly Rated Rooms</h2>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>★★★★★</p>
+                    <p>Customer Rating: 5.0/5</p>
+                </div>
+
+                <div class="room-card">
+                    <h3>Family Room</h3>
+                    <p>★★★★☆</p>
+                    <p>Customer Rating: 4.5/5</p>
+                </div>
+
             </div>
 
-            <div class="room-card">
-                <h3>Family Room</h3>
-                <p>Perfect for families and group stays.</p>
+        </section>
+
+
+        <section id="services">
+
+        </section>
+
+
+        <section id="ratings">
+
+            <h2>Highly Rated Rooms</h2>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>★★★★★</p>
+                    <p>Customer Rating: 5.0/5</p>
+                </div>
+
+                <div class="room-card">
+                    <h3>Family Room</h3>
+                    <p>★★★★☆</p>
+                    <p>Customer Rating: 4.5/5</p>
+                </div>
+
             </div>
 
-            <div class="room-card">
-                <h3>Executive Suite</h3>
-                <p>Premium accommodation and luxury.</p>
-            </div>
+        </section>
 
-        </div>
 
-    </section>
-
-     <section id="ratings">
-
-        <h2>Highly Rated Rooms</h2>
-
-        <div class="room-container">
-
-            <div class="room-card">
-                <h3>Deluxe Room</h3>
-                <p>★★★★★</p>
-                <p>Customer Rating: 5.0/5</p>
-            </div>
-
-            <div class="room-card">
-                <h3>Family Room</h3>
-                <p>★★★★☆</p>
-                <p>Customer Rating: 4.5/5</p>
-            </div>
-
-        </div>
-
-    </section>
-
-  
-    <section id="services">
-       
-    </section>
-
-    
-    <section id="ratings">
-
-        <h2>Highly Rated Rooms</h2>
-
-        <div class="room-container">
-
-            <div class="room-card">
-                <h3>Deluxe Room</h3>
-                <p>★★★★★</p>
-                <p>Customer Rating: 5.0/5</p>
-            </div>
-
-            <div class="room-card">
-                <h3>Family Room</h3>
-                <p>★★★★☆</p>
-                <p>Customer Rating: 4.5/5</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- i chat nya ang backend anii kay sila anii sila mo fetch sa mga available rooms-->
-    <section id="availability">
         <section id="availability">
+            <section id="availability">
 
-        <h2>Room Availability</h2>
+                <h2>Room Availability</h2>
 
-        <div class="room-container">
+                <div class="room-container">
 
-            <div class="room-card">
-                <h3>Standard Room</h3>
-                <p>Available: 5 Rooms</p>
-            </div>
+                    <div class="room-card">
+                        <h3>Standard Room</h3>
+                        <p>Available: 5 Rooms</p>
+                    </div>
 
-            <div class="room-card">
-                <h3>Deluxe Room</h3>
-                <p>Available: 3 Rooms</p>
-            </div>
+                    <div class="room-card">
+                        <h3>Deluxe Room</h3>
+                        <p>Available: 3 Rooms</p>
+                    </div>
 
-            <div class="room-card">
-                <h3>Family Room</h3>
-                <p>Available: 2 Rooms</p>
-            </div>
+                    <div class="room-card">
+                        <h3>Family Room</h3>
+                        <p>Available: 2 Rooms</p>
+                    </div>
 
-            <div class="room-card">
-                <h3>Executive Suite</h3>
-                <p>Available: 1 Room</p>
-            </div>
+                    <div class="room-card">
+                        <h3>Executive Suite</h3>
+                        <p>Available: 1 Room</p>
+                    </div>
 
-        </div>
+                </div>
 
-    </section>
-    <!--pag himo nya kato para inig human checkout boss ba kato nakita sa Nustar bitaww kato form nga mo input sa pangann salamaatsss =3-->
+            </section>
 
-</main>
-   
+    </main>
 
-<footer>
 
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <p>IT NIZITION Hotel Reservation</p>
-    </section>
+    <footer>
 
-    <p>© 2026 IT NIZITION. All rights reserved.</p>
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>IT NIZITION Hotel Reservation</p>
+        </section>
 
-</footer>
+        <p>© 2026 IT NIZITION. All rights reserved.</p>
+
+    </footer>
 
 </body>
