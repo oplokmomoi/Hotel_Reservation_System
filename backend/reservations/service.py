@@ -47,7 +47,8 @@ class HotelService:
         return self._rooms[number]
 
     def book_room(self, guest_name, room_number, check_in_raw, check_out_raw):
-        # Validate EVERYTHING first. 
+        # Validate EVERYTHING first. Any error raises before state changes,
+        # so a rejected request never changes bookings (Rule 7).
         guest = Guest(guest_name)
         room = self.find_room(room_number)
         check_in, check_out = self._validator.validate_dates(check_in_raw, check_out_raw)
@@ -99,6 +100,7 @@ class HotelService:
         self._session[SESSION_KEY] = []
         self._session.modified = True
 
+    # ---- session helpers ----
     def _save(self):
         self._session[SESSION_KEY] = [b.to_dict() for b in self._bookings]
         self._session.modified = True
