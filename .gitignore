@@ -2,4 +2,5 @@ backend/venv/
 frontend/node_modules/
 frontend/package-lock.json
 frontend/package.json
+frontend/server.js
 db.sqlite3
