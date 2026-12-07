@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../public/style/style.css">
+
+    <title>HOTEL TRANSYLVINA | Available Rooms</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo-link">
+            <img src="../public/assets/logo-icon.png" alt="HOTEL TRANSILVINA" class="logo-img">
+        </a>
+
+        <nav>
+            <a href="booking.html">Change search</a>
+        </nav>
+    </header>
+
+    <main class="results-page">
+
+        <h1 class="results-title">Available rooms</h1>
+
+        <!--SEARCH -->
+        <div class="search-summary" id="searchSummary" hidden>
+            <div>
+                <span class="sum-label">Check-in</span>
+                <strong id="sumCheckin"></strong>
+            </div>
+            <div>
+                <span class="sum-label">Check-out</span>
+                <strong id="sumCheckout"></strong>
+            </div>
+            <div>
+                <span class="sum-label">Length of stay</span>
+                <strong id="sumNights"></strong>
+            </div>
+            <div>
+                <span class="sum-label">Guests</span>
+                <strong id="sumGuests"></strong>
+            </div>
+            <a href="booking.html" class="change-link">Change search</a>
+        </div>
+
+        /* message when dates are missing or no room fits */
+        <div class="results-note" id="resultsNote" hidden></div>
+
+        <!-- ROOM CARDS -->
+        <div class="results-list" id="roomList"></div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HOTEL TRANSYLVINA. All rights reserved.</p>
+    </footer>
+
+    <script src="../public/script/rooms.js"></script>
+
+</body>
+
+</html>

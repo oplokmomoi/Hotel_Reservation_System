@@ -7,44 +7,32 @@
 
     <link rel="stylesheet" href="/style/style.css">
 
-    <title>IT NIZITION | Hotel Reservation</title>
+    <title>HOTEL TRANSYLVINA | Welcome</title>
 </head>
 
 <body>
 
     <header>
-        <a href="#home" class="logo-link">IT NIZITION</a>
+        <a href="index.html" class="logo-link">
+            <img src="../public/assets/logo-icon.png" alt="HOTEL TRANSILVINA" class="logo-img">
+        </a>
 
         <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#rooms">Rooms</a>
-            <a href="#ratings">Highly Rated</a>
-            <a href="#availability">Availability</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="booking.html" class="nav-btn">Book now</a>
         </nav>
     </header>
 
     <main>
 
-
         <section id="home">
-            <div class="text">
-                <h1>Welcome to IT NIZITION</h1>
-                <h2>Booking Hotel Rooms Made Easy in Just a Few Clicks</h2>
-
-                <p>
-                    We provide a seamless and convenient way
-                    to book hotel rooms online.
-                </p>
-
-            </div>
 
             <div class="intro">
-                <h1>A WORLD OF COMFORT</h1>
+                <h1><span class="script">A World of</span> Comfort</h1>
 
                 <p>
-                    Welcome to IT NIZITION, where comfort meets
+                    Welcome to HOTEL TRANSILVINA, where comfort meets
                     elegance. We provide exceptional hospitality,
                     relaxing accommodations, and convenient
                     hotel reservation services for every guest.
@@ -52,7 +40,7 @@
 
                 <p>
                     Whether you are traveling for leisure or
-                    business, IT NIZITION offers a comfortable
+                    business, HOTEL TRANSYLVINA offers a comfortable
                     and memorable stay.
                 </p>
             </div>
@@ -65,15 +53,15 @@
 
                     <div class="hotel-info">
 
-                        <h2>IT NIZITION</h2>
+                        <h2>HOTEL TRANSYLVINA</h2>
 
                         <p>
                             Discover comfort, luxury, and
                             exceptional hospitality.
                         </p>
 
-                        <a href="#booking" class="visit-btn">
-                            Visit IT NIZITION
+                        <a href="explore.html" class="visit-btn">
+                            Explore our rooms
                         </a>
 
                     </div>
@@ -84,238 +72,12 @@
 
         </section>
 
-        <section id="booking">
-
-            <h2>Book Your Stay with Confidence</h2>
-
-            <p class="booking-intro">
-                Pick your guests and dates, then choose the room you like best.
-            </p>
-
-            <form id="searchForm" class="search" action="rooms.html" method="get">
-
-                <div class="search-tabs">
-
-                    <button type="button" class="tab" id="guestsTab" aria-expanded="false">
-                        <span class="tab-icon">👤</span>
-                        <span>
-                            <strong>Guests</strong>
-                            <small id="guestsLabel">1 adult, 0 children</small>
-                        </span>
-                    </button>
-
-                    <button type="button" class="tab" id="checkinTab">
-                        <span class="tab-icon">📅</span>
-                        <span>
-                            <strong>Check-in</strong>
-                            <small id="checkinLabel">Select date</small>
-                        </span>
-                    </button>
-
-                    <button type="button" class="tab" id="checkoutTab">
-                        <span class="tab-icon">📅</span>
-                        <span>
-                            <strong>Check-out</strong>
-                            <small id="checkoutLabel">Select date</small>
-                        </span>
-                    </button>
-
-                    <button type="submit" class="search-btn">Search</button>
-
-                </div>
-
-                <!-- GUESTS POPUP -->
-                <div class="guests-pop" id="guestsPop" hidden>
-                    <h3>Guests</h3>
-
-                    <div class="pop-row">
-                        <span>Adults <small>Ages 13 and up</small></span>
-                        <div class="counter">
-                            <button type="button" data-who="adults" data-delta="-1" aria-label="Fewer adults">−</button>
-                            <span id="adultsCount">1</span>
-                            <button type="button" data-who="adults" data-delta="1" aria-label="More adults">+</button>
-                        </div>
-                    </div>
-
-                    <div class="pop-row">
-                        <span>Children <small>Ages 0 to 12</small></span>
-                        <div class="counter">
-                            <button type="button" data-who="children" data-delta="-1"
-                                aria-label="Fewer children">−</button>
-                            <span id="childrenCount">0</span>
-                            <button type="button" data-who="children" data-delta="1"
-                                aria-label="More children">+</button>
-                        </div>
-                    </div>
-
-                    <button type="button" class="done-btn" id="guestsDone">Done</button>
-                </div>
-
-                <!-- CALENDAR -->
-                <div class="calendar-panel" id="calendarPanel" hidden>
-
-                    <div class="cal-top">
-                        <button type="button" class="cal-nav" id="prevMonth" aria-label="Previous month">‹</button>
-                        <p class="cal-hint" id="calHint">Pick your check-in date.</p>
-                        <button type="button" class="cal-nav" id="nextMonth" aria-label="Next month">›</button>
-                    </div>
-
-                    <div class="months" id="months"></div>
-
-                    <div class="cal-bottom">
-                        <span id="calSummary"></span>
-                        <button type="button" class="clear-btn" id="clearDates">Clear dates</button>
-                    </div>
-
-                </div>
-
-                <input type="hidden" name="adults" id="adultsValue" value="1">
-                <input type="hidden" name="children" id="childrenValue" value="0">
-                <input type="hidden" name="checkin" id="checkinValue">
-                <input type="hidden" name="checkout" id="checkoutValue">
-
-            </form>
-
-        </section>
-
-
-        <section id="about">
-
-            <h2>About IT NIZITION</h2>
-
-            <p>
-                IT NIZITION provides comfortable accommodation
-                and convenient hotel reservation services.
-                We aim to give every guest a relaxing and
-                memorable experience.
-            </p>
-
-        </section>
-
-        <section id="rooms">
-
-            <h2>Our Room Types</h2>
-
-            <div class="room-container">
-
-                <div class="room-card">
-                    <h3>Standard Room</h3>
-                    <p>Simple and comfortable accommodation.</p>
-                </div>
-
-                <div class="room-card">
-                    <h3>Deluxe Room</h3>
-                    <p>Extra space and additional comfort.</p>
-                </div>
-
-                <div class="room-card">
-                    <h3>Family Room</h3>
-                    <p>Perfect for families and group stays.</p>
-                </div>
-
-                <div class="room-card">
-                    <h3>Executive Suite</h3>
-                    <p>Premium accommodation and luxury.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section id="ratings">
-
-            <h2>Highly Rated Rooms</h2>
-
-            <div class="room-container">
-
-                <div class="room-card">
-                    <h3>Deluxe Room</h3>
-                    <p>★★★★★</p>
-                    <p>Customer Rating: 5.0/5</p>
-                </div>
-
-                <div class="room-card">
-                    <h3>Family Room</h3>
-                    <p>★★★★☆</p>
-                    <p>Customer Rating: 4.5/5</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section id="services">
-
-        </section>
-
-
-        <section id="ratings">
-
-            <h2>Highly Rated Rooms</h2>
-
-            <div class="room-container">
-
-                <div class="room-card">
-                    <h3>Deluxe Room</h3>
-                    <p>★★★★★</p>
-                    <p>Customer Rating: 5.0/5</p>
-                </div>
-
-                <div class="room-card">
-                    <h3>Family Room</h3>
-                    <p>★★★★☆</p>
-                    <p>Customer Rating: 4.5/5</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section id="availability">
-            <section id="availability">
-
-                <h2>Room Availability</h2>
-
-                <div class="room-container">
-
-                    <div class="room-card">
-                        <h3>Standard Room</h3>
-                        <p>Available: 5 Rooms</p>
-                    </div>
-
-                    <div class="room-card">
-                        <h3>Deluxe Room</h3>
-                        <p>Available: 3 Rooms</p>
-                    </div>
-
-                    <div class="room-card">
-                        <h3>Family Room</h3>
-                        <p>Available: 2 Rooms</p>
-                    </div>
-
-                    <div class="room-card">
-                        <h3>Executive Suite</h3>
-                        <p>Available: 1 Room</p>
-                    </div>
-
-                </div>
-
-            </section>
-
     </main>
 
-
     <footer>
-
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>IT NIZITION Hotel Reservation</p>
-        </section>
-
-        <p>© 2026 IT NIZITION. All rights reserved.</p>
-
+        <p>© 2026 HOTEL TRANSYLVINA. All rights reserved.</p>
     </footer>
 
 </body>
+
+</html>
