@@ -1,0 +1,33 @@
+{% extends "reservations/base.html" %}
+{% block content %}
+<h2>Book a Room</h2>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+
+  <label for="guest_name">Guest name</label>
+  <input type="text" id="guest_name" name="guest_name" value="{{ form.guest_name }}">
+
+  <label for="room_number">Room</label>
+  <select id="room_number" name="room_number">
+    <option value="">-- Select a room --</option>
+    {% for room in rooms %}
+    <option value="{{ room.number }}" {% if form.room_number == room.number|stringformat:"d" %}selected{% endif %}>
+      {{ room.number }} - {{ room.room_type }} (₱{{ room.nightly_rate }}/night)
+    </option>
+    {% endfor %}
+  </select>
+
+  <label for="check_in">Check-in</label>
+  <input type="date" id="check_in" name="check_in" min="{{ today }}" value="{{ form.check_in }}">
+
+  <label for="check_out">Check-out</label>
+  <input type="date" id="check_out" name="check_out" value="{{ form.check_out }}">
+
+  <button type="submit">Book now</button>
+</form>
+{% endblock %}
