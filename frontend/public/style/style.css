@@ -114,7 +114,7 @@ section h2 {
 .hero-banner {
     width: 100%;
     height: 180px;
-    background-image: url("/public/assets/hotel_background.jpg");
+    background-image: url("/assets/hotel_background.jpg");
     background-size: cover;
     background-position: center;
 }
