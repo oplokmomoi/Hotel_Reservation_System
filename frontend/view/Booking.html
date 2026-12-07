@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../public/style/style.css">
+
+    <title>HOTEL TRANSYLVINA | Book Your Stay</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo-link">
+            <img src="../public/assets/logo-icon.png" alt="HOTEL TRANSILVINA" class="logo-img">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+        </nav>
+    </header>
+
+    <main class="booking-page">
+
+        <section id="booking">
+
+            <h2>Book Your Stay with Confidence</h2>
+
+            <p class="booking-intro">
+                Pick your guests and dates, then choose the room you like best.
+            </p>
+
+            <form id="searchForm" class="search" action="rooms.html" method="get">
+
+                <div class="search-tabs">
+
+                    <button type="button" class="tab" id="guestsTab">
+                        <span class="tab-icon">👤</span>
+                        <span>
+                            <strong>Guests</strong>
+                            <small id="guestsLabel">1 adult, 0 children</small>
+                        </span>
+                    </button>
+
+                    <button type="button" class="tab" id="checkinTab">
+                        <span class="tab-icon">📅</span>
+                        <span>
+                            <strong>Check-in</strong>
+                            <small id="checkinLabel">Select date</small>
+                        </span>
+                    </button>
+
+                    <button type="button" class="tab" id="checkoutTab">
+                        <span class="tab-icon">📅</span>
+                        <span>
+                            <strong>Check-out</strong>
+                            <small id="checkoutLabel">Select date</small>
+                        </span>
+                    </button>
+
+                    <button type="submit" class="search-btn">Search</button>
+
+                </div>
+
+                <!-- GUESTS POPUP -->
+                <!-- Groupmate's placeholder -->
+                <a hidden></a>
+
+                <div class="guests-pop" id="guestsPop" hidden>
+
+                    <button type="button" class="pop-close" id="guestsClose" aria-label="Close">✕</button>
+
+                    <h3>GUESTS</h3>
+
+                    <div class="pop-row">
+                        <div class="pop-label">
+                            <span class="pop-title">Adults (Ages 13 and up)</span>
+                            <span class="pop-count" id="adultsCount">1</span>
+                        </div>
+                        <div class="counter">
+                            <button type="button" data-who="adults" data-delta="-1" aria-label="Fewer adults">−</button>
+                            <button type="button" data-who="adults" data-delta="1" aria-label="More adults">+</button>
+                        </div>
+                    </div>
+
+                    <div class="pop-row">
+                        <div class="pop-label">
+                            <span class="pop-title">Children (Ages 0 to 12)</span>
+                            <span class="pop-count" id="childrenCount">0</span>
+                        </div>
+                        <div class="counter">
+                            <button type="button" data-who="children" data-delta="-1"
+                                aria-label="Fewer children">−</button>
+                            <button type="button" data-who="children" data-delta="1"
+                                aria-label="More children">+</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="done-btn" id="guestsDone">DONE</button>
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="calendar-panel" id="calendarPanel" hidden>
+
+                    <div class="cal-top">
+                        <button type="button" class="cal-nav" id="prevMonth" aria-label="Previous month">‹</button>
+                        <p class="cal-hint" id="calHint">Pick your check-in date.</p>
+                        <button type="button" class="cal-nav" id="nextMonth" aria-label="Next month">›</button>
+                    </div>
+
+                    <div class="months" id="months"></div>
+
+                    <div class="cal-bottom">
+                        <span id="calSummary"></span>
+                        <button type="button" class="clear-btn" id="clearDates">Clear dates</button>
+                    </div>
+
+                </div>
+
+                <input type="hidden" name="adults" id="adultsValue" value="1">
+                <input type="hidden" name="children" id="childrenValue" value="0">
+                <input type="hidden" name="checkin" id="checkinValue">
+                <input type="hidden" name="checkout" id="checkoutValue">
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HOTEL TRANSILVINA. All rights reserved.</p>
+    </footer>
+
+    <script src="../public/script/guests-popup.js"></script>
+    <script src="../public/script/calendar.js"></script>
+
+</body>
+
+</html>
