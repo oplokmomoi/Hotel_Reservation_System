@@ -1,0 +1,267 @@
+<!-- 
+ kuya jhudelson naa nya ni inyo error msg mo return mo nya i send ninyo sa /script para i fetch namo ni magoo 
+ nya mag add pud ta ug mga bag o nga field sa mga modelskay kailangan i relate ang feilds sa models arii
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css">
+    <link rel="stylesheet" href="/style/style.css">
+
+    <title>HOTEL TRANSYLVINA | Checkout</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo-link">HOTEL TRANSYLVINA</a>
+
+        <nav>
+            <a href="//#booking">Back to booking</a>
+        </nav>
+    </header>
+
+    <main class="checkout">
+
+        <h1 class="checkout-title">Checkout</h1>
+
+        <form id="checkoutForm" novalidate>
+
+            <!-- CONTACT INFO -->
+            <div class="card">
+
+                <div class="card-head">
+                    <h2>Contact info</h2>
+                    <span class="required-note"><span class="req">*</span> Required</span>
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="fname">First name <span class="req">*</span></label>
+                        <input type="text" id="fname" name="fname" autocomplete="given-name">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="lname">Last name <span class="req">*</span></label>
+                        <input type="text" id="lname" name="lname" autocomplete="family-name">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Mobile phone <span class="req">*</span></label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div>
+                        <div class="field">
+                            <label for="email">Email address <span class="req">*</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email">
+                            <p class="error-msg" hidden></p>
+                        </div>
+                        <p class="hint">We will send your confirmation to this email.</p>
+                    </div>
+
+                </div>
+
+                <h3 class="sub-head">Address</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="country">Country <span class="req">*</span></label>
+                        <select id="country" name="country" autocomplete="country-name">
+                            <option value="Philippines" selected>Philippines</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Japan">Japan</option>
+                            <option value="Singapore">Singapore</option>
+                            <option value="South Korea">South Korea</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="United States">United States</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="grid-spacer"></div>
+
+                    <div class="field full">
+                        <label for="address1">Address 1 <span class="req">*</span></label>
+                        <input type="text" id="address1" name="address1" autocomplete="address-line1">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address2">Address 2 (optional)</label>
+                        <input type="text" id="address2" name="address2" autocomplete="address-line2">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City <span class="req">*</span></label>
+                        <input type="text" id="city" name="city" autocomplete="address-level2">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="zip">Zip / Postal code <span class="req">*</span></label>
+                        <input type="text" id="zip" name="zip" autocomplete="postal-code">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="card">
+
+                <div class="card-head">
+                    <h2>🔒 Payment</h2>
+                </div>
+
+                <p class="demo-note">
+                    This is a demo. Do not enter real card details.
+                </p>
+
+                <div class="grid">
+
+                    <div class="field full">
+                        <label for="cardNumber">Card number <span class="req">*</span></label>
+                        <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric"
+                            autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="expiry">Expiration date <span class="req">*</span></label>
+                        <input type="text" id="expiry" name="expiry" inputmode="numeric"
+                            autocomplete="cc-exp" placeholder="MM/YY">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="cvv">CVV <span class="req">*</span></label>
+                        <input type="text" id="cvv" name="cvv" inputmode="numeric"
+                            autocomplete="cc-csc" placeholder="123">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                    <div class="field full">
+                        <label for="cardName">Name on card <span class="req">*</span></label>
+                        <input type="text" id="cardName" name="cardName" autocomplete="cc-name">
+                        <p class="error-msg" hidden></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- POLICIES -->
+            <div class="card">
+
+                <div class="card-head">
+                    <h2>Policies</h2>
+                </div>
+
+                <div class="policy-box">
+
+                    <div class="policy-times">
+                        <div>
+                            <strong>Check-in</strong>
+                            <span>after 3:00 pm</span>
+                        </div>
+                        <div>
+                            <strong>Check-out</strong>
+                            <span>before 12:00 pm</span>
+                        </div>
+                    </div>
+
+                    <h3 id="sumRoom">Your selected room</h3>
+
+                    <dl class="stay">
+                        <div>
+                            <dt>Arrive</dt>
+                            <dd id="sumCheckin">Not selected</dd>
+                        </div>
+                        <div>
+                            <dt>Depart</dt>
+                            <dd id="sumCheckout">Not selected</dd>
+                        </div>
+                        <div>
+                            <dt>Guests</dt>
+                            <dd id="sumGuests">1 adult, 0 children</dd>
+                        </div>
+                    </dl>
+
+                    <p>
+                        To change or cancel a reservation, contact the hotel before your arrival date.
+                        Changes may incur a rate difference.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ACKNOWLEDGEMENT -->
+            <div class="card">
+
+                <div class="card-head">
+                    <h2>Acknowledgement</h2>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <span>Yes, I would like to receive newsletters and special offers by email.</span>
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" id="privacy" name="privacy">
+                    <span><span class="req">*</span> I agree with the Privacy Terms.</span>
+                </label>
+                <p class="check-error" id="privacyError" hidden></p>
+
+                <label class="check">
+                    <input type="checkbox" id="terms" name="terms">
+                    <span><span class="req">*</span> I agree with the Booking Conditions.</span>
+                </label>
+                <p class="check-error" id="termsError" hidden></p>
+
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="confirm-btn">Confirm booking 🔒</button>
+            </div>
+
+        </form>
+
+        <!-- kani ari pede rani nga sa script.js rani mao lang ang response if succesful or x.ok ang gi return sa backend ps: ayaw lang i delete-->
+        <!-- SHOWN AFTER A SUCCESSFUL SUBMIT -->
+        <div class="card confirmation" id="confirmation" hidden>
+            <h2>Booking confirmed</h2>
+            <p>Thank you, <strong id="confName"></strong>. We will send your confirmation to
+                <strong id="confEmail"></strong>.</p>
+            <p>Booking reference: <strong id="confRef"></strong></p>
+            <a href="/" class="visit-btn">Back to home</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HOTEL TRANSYLVINA. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
+    <script src="/script/form.js"></script>
+
+</body>
+
+</html>
