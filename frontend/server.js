@@ -41,22 +41,6 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "view", "index.html"));
 });
 
-app.get("/form", (req, res)=>{
-  res.sendFile(path.join(__dirname, "view", "form.html"));
-});
-
-app.get("/booking", (req, res)=>{
-  res.sendFile(path.join(__dirname, "view", "booking.html"));
-});
-
-app.get("/rooms", (req, res)=>{
-  res.sendFile(path.join(__dirname, "view", "rooms.html"));
-});
-
-app.get("/explore", (req, res)=>{
-  res.sendFile(path.join(__dirname, "view", "explore.html"));
-});
-
 // Start server
 app.listen(3000, "0.0.0.0", () => {
   console.log("Frontend on http://localhost:3000");
