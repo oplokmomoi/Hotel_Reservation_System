@@ -1,0 +1,47 @@
+const express = require("express");
+const path = require("path");
+const http = require("http");
+
+const app = express();
+
+// Forward API requests to Django
+app.use("/api", (req, res) => {
+  const options = {
+    hostname: "localhost",
+    port: 8000,
+    path: req.originalUrl,
+    method: req.method,
+    headers: {
+      ...req.headers,
+      host: "localhost:8000",
+    },
+  };
+
+  const proxy = http.request(options, (djangoRes) => {
+    res.writeHead(djangoRes.statusCode, djangoRes.headers);
+    djangoRes.pipe(res);
+  });
+
+  proxy.on("error", (err) => {
+    console.error("Django connection error:", err);
+
+    if (!res.headersSent) {
+      res.status(502).send("Could not connect to Django server");
+    }
+  });
+
+  req.pipe(proxy);
+});
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, "public")));
+
+// Serve homepage
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "view", "index.html"));
+});
+
+// Start server
+app.listen(3000, "0.0.0.0", () => {
+  console.log("Frontend on http://localhost:3000");
+});
