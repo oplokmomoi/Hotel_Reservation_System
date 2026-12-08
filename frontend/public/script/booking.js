@@ -26,6 +26,8 @@ form.addEventListener("submit", async (e) => {
         statusEl.textContent = "Could not reach Python server.";
     }
 });
+
 // pag fetch gud sa backend kung pila ang count of available room based sa explore.html line 104 nya i return ang number using p.textcontent = NumberOfRoomsAvailable
 //nya naa mga addtional funcionalitis sa booking .js pudd ato nya to butangan
 //fetch nya pus tag data para ibutang sa rooms.html
+

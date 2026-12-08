@@ -27,6 +27,8 @@ Payment Gateway Integration: Secure online payment processing via credit/debit c
 
 User Dashboard: Self-service portal where customers can download booking receipts, request date modifications, cancel bookings based on hotel policy, and submit post-stay reviews.
 
+Automated Notifications: Instant email or SMS confirmations, pre-arrival reminders, and cancellation receipts.
+
 Admin & Staff Management Features (Back-End)
 Reservation Calendar (Tape Chart): A visual grid showing all rooms across dates, color-coded by status (Confirmed, Checked-In, Checked-Out, Maintenance) for quick front-desk management.
 
