@@ -1,25 +1,47 @@
 const express = require("express");
 const path = require("path");
-const { createProxyMiddleware } = require("http-proxy-middleware");
+const http = require("http");
 
 const app = express();
 
-// Forward any /api request to Django
-app.use(
-  createProxyMiddleware({
-    target: "http://localhost:8000", //"http://localhost:8000"
-    changeOrigin: true,
-    pathFilter: ["/api", "/public"],
-  })
-);
+// Forward API requests to Django
+app.use("/api", (req, res) => {
+  const options = {
+    hostname: "localhost",
+    port: 8000,
+    path: req.originalUrl,
+    method: req.method,
+    headers: {
+      ...req.headers,
+      host: "localhost:8000",
+    },
+  };
 
-// Serve the static frontend files (index.html{etc..}, style/, script/)
-app.use(express.static("public"));
+  const proxy = http.request(options, (djangoRes) => {
+    res.writeHead(djangoRes.statusCode, djangoRes.headers);
+    djangoRes.pipe(res);
+  });
 
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "form.html"));
+  proxy.on("error", (err) => {
+    console.error("Django connection error:", err);
+
+    if (!res.headersSent) {
+      res.status(502).send("Could not connect to Django server");
+    }
+  });
+
+  req.pipe(proxy);
 });
 
-//http://localhost:3000
-//let 0.0.0.0 work so local viewing is poossible
-app.listen(3000, () => console.log("Frontend on http://localhost:3000"));
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, "public")));
+
+// Serve homepage
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "view", "index.html"));
+});
+
+// Start server
+app.listen(3000, "0.0.0.0", () => {
+  console.log("Frontend on http://localhost:3000");
+});
