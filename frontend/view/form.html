@@ -19,7 +19,10 @@
 <body>
 
     <header>
-        <a href="/" class="logo-link">HOTEL TRANSYLVINA</a>
+        <a href="/" class="logo-link">
+            <img src="/assets/logo.svg" alt="" class="logo-img">
+            <span class="logo-text">HOTEL TRANSILVINA</span>
+        </a>
 
         <nav>
             <a href="//#booking">Back to booking</a>
@@ -143,15 +146,15 @@
 
                     <div class="field">
                         <label for="expiry">Expiration date <span class="req">*</span></label>
-                        <input type="text" id="expiry" name="expiry" inputmode="numeric"
-                            autocomplete="cc-exp" placeholder="MM/YY">
+                        <input type="text" id="expiry" name="expiry" inputmode="numeric" autocomplete="cc-exp"
+                            placeholder="MM/YY">
                         <p class="error-msg" hidden></p>
                     </div>
 
                     <div class="field">
                         <label for="cvv">CVV <span class="req">*</span></label>
-                        <input type="text" id="cvv" name="cvv" inputmode="numeric"
-                            autocomplete="cc-csc" placeholder="123">
+                        <input type="text" id="cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc"
+                            placeholder="123">
                         <p class="error-msg" hidden></p>
                     </div>
 
@@ -248,7 +251,8 @@
         <div class="card confirmation" id="confirmation" hidden>
             <h2>Booking confirmed</h2>
             <p>Thank you, <strong id="confName"></strong>. We will send your confirmation to
-                <strong id="confEmail"></strong>.</p>
+                <strong id="confEmail"></strong>.
+            </p>
             <p>Booking reference: <strong id="confRef"></strong></p>
             <a href="/" class="visit-btn">Back to home</a>
         </div>

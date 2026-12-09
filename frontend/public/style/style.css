@@ -56,15 +56,20 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--primary-color);
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    text-decoration: none;
 }
 
 .logo-img {
     height: 50px;
     width: auto;
+    display: block;
+}
+
+.logo-text {
+    color: #7a1a1a;     
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
 }
 
 nav {
@@ -1268,4 +1273,13 @@ footer {
     .result-info {
         padding: 20px;
     }
+}
+/* ratings */
+.star { 
+    font-size: 32px; 
+    color: #ccc; 
+    cursor: pointer; 
+}
+.star.active { 
+    color: gold; 
 }
