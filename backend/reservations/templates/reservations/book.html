@@ -6,28 +6,109 @@
 <div class="error">{{ error }}</div>
 {% endif %}
 
-<form method="post">
+<form method="post" id="bookingForm">
   {% csrf_token %}
 
-  <label for="guest_name">Guest name</label>
-  <input type="text" id="guest_name" name="guest_name" value="{{ form.guest_name }}">
+  <div>
+    <label for="guest_name">Guest name</label>
+    <input type="text" id="guest_name" name="guest_name" value="{{ form.guest_name }}" required>
+  </div>
 
-  <label for="room_number">Room</label>
-  <select id="room_number" name="room_number">
-    <option value="">-- Select a room --</option>
-    {% for room in rooms %}
-    <option value="{{ room.number }}" {% if form.room_number == room.number|stringformat:"d" %}selected{% endif %}>
-      {{ room.number }} - {{ room.room_type }} (₱{{ room.nightly_rate }}/night)
-    </option>
-    {% endfor %}
-  </select>
+  <!-- ADDED EMAIL AND PHONE HERE -->
+  <div>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" value="{{ form.email }}" placeholder="john@example.com" required>
+  </div>
 
-  <label for="check_in">Check-in</label>
-  <input type="date" id="check_in" name="check_in" min="{{ today }}" value="{{ form.check_in }}">
+  <div>
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phone" value="{{ form.phone }}" placeholder="+1 234 567 8900">
+  </div>
+  <!-- END OF ADDED FIELDS -->
 
-  <label for="check_out">Check-out</label>
-  <input type="date" id="check_out" name="check_out" value="{{ form.check_out }}">
+  <div>
+    <label for="room_number">Room</label>
+    <select id="room_number" name="room_number" required>
+      <option value="">-- Select a room --</option>
+      {% for room in rooms %}
+      <option value="{{ room.number }}" data-room-num="{{ room.number }}" {% if form.room_number == room.number|stringformat:"d" %}selected{% endif %}>
+        {{ room.number }} - {{ room.room_type }} (₱{{ room.nightly_rate|floatformat:2 }}/night)
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label for="check_in">Check-in</label>
+    <input type="date" id="check_in" name="check_in" min="{{ today }}" value="{{ form.check_in }}" required>
+  </div>
+
+  <div>
+    <label for="check_out">Check-out</label>
+    <input type="date" id="check_out" name="check_out" value="{{ form.check_out }}" required>
+  </div>
 
   <button type="submit">Book now</button>
 </form>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkInInput = document.getElementById("check_in");
+    const checkOutInput = document.getElementById("check_out");
+    const roomSelect = document.getElementById("room_number");
+    const form = document.getElementById("bookingForm");
+
+    // Keep a copy of all original room options so we can restore them
+    const originalOptions = Array.from(roomSelect.options);
+
+    function checkAvailability() {
+      const checkIn = checkInInput.value;
+      const checkOut = checkOutInput.value;
+
+      // Don't check if dates are missing
+      if (!checkIn || !checkOut) return;
+
+      // Fetch available rooms from backend
+      fetch(`/api/rooms/search/?check_in=${checkIn}&check_out=${checkOut}`)
+        .then(response => response.json())
+        .then(data => {
+          const availableRooms = data.available_rooms;
+
+          // Clear current options (keep the placeholder)
+          roomSelect.innerHTML = "";
+          roomSelect.appendChild(originalOptions[0]);
+
+          // Rebuild the dropdown
+          originalOptions.slice(1).forEach(option => {
+            const roomNum = option.getAttribute("data-room-num");
+
+            if (availableRooms.includes(roomNum)) {
+              // Room is available
+              roomSelect.appendChild(option);
+            } else {
+              // Room is booked -> clone, disable, and append
+              const disabledOption = option.cloneNode(true);
+              disabledOption.disabled = true;
+              disabledOption.text += " - [BOOKED]";
+              roomSelect.appendChild(disabledOption);
+            }
+          });
+        })
+        .catch(error => console.error("Error fetching availability:", error));
+    }
+
+    // Listen for changes in dates
+    checkInInput.addEventListener("change", checkAvailability);
+    checkOutInput.addEventListener("change", checkAvailability);
+
+    // On form submit, double-check that the selected room isn't disabled
+    form.addEventListener("submit", function (e) {
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      if (selectedOption.disabled) {
+        e.preventDefault();
+        alert("The selected room is already booked for those dates. Please choose another room.");
+      }
+    });
+  });
+</script>
 {% endblock %}

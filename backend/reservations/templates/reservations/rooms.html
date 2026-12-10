@@ -3,30 +3,36 @@
 <h2>Rooms</h2>
 <table>
   <tr>
-    <th>Room</th><th>Type</th><th>Rate / night</th><th>Pricing rule</th><th>Booked dates</th>
+    <th>Room</th>
+    <th>Type</th>
+    <th>Rate / night</th>
+    <th>Pricing rule</th>
+    <th>Booked dates</th>
   </tr>
   {% for room in rooms %}
   <tr>
     <td>{{ room.number }}</td>
     <td>{{ room.room_type }}</td>
-    <td>₱{{ room.nightly_rate }}</td>
+    <td>₱{{ room.nightly_rate|floatformat:2 }}</td>
     <td>{{ room.pricing_note }}</td>
     <td>
       {% for b in room.bookings %}
-        {{ b.check_in|date:"M d" }} to {{ b.check_out|date:"M d, Y" }}<br>
+      {{ b.check_in|date:"M d" }} to {{ b.check_out|date:"M d, Y" }}<br>
       {% empty %}
-        <span class="ok">Available</span>
+      <span class="ok">Available</span>
       {% endfor %}
     </td>
   </tr>
   {% endfor %}
 </table>
 
-<h2>Session Bookings</h2>
+<h2>Bookings</h2>
 {% if bookings %}
 <ul>
   {% for b in bookings %}
-  <li>{{ b.guest.name }}: Room {{ b.room.number }}, {{ b.check_in }} to {{ b.check_out }} (₱{{ b.total|floatformat:2 }})</li>
+  <!-- ADDED DATE FILTERS HERE to match the format -->
+  <li>{{ b.guest.name }}: Room {{ b.room.number }}, {{ b.check_in|date:"M d, Y" }} to {{ b.check_out|date:"M d, Y" }}
+    (₱{{ b.total|floatformat:2 }})</li>
   {% endfor %}
 </ul>
 {% else %}
@@ -35,7 +41,8 @@
 
 <form method="post" action="{% url 'reset' %}">
   {% csrf_token %}
-  <button type="submit" class="secondary">Reset all bookings</button>
+  <button type="submit" class="secondary">Reset session bookings</button>
 </form>
-<p class="note">Note: bookings are stored in the browser session only. Clearing cookies or pressing Reset removes them.</p>
+<p class="note">Note: confirmed bookings are saved in the database and visible in Django Admin. Reset only clears the
+  in-browser session list.</p>
 {% endblock %}

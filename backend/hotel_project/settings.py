@@ -1,4 +1,8 @@
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-4p9t1s6ar+suqb38m9l97k9w41+7e$&)3=lhbao637ykcjd9sa"
@@ -33,7 +37,6 @@ CORS_ALLOWED_ORIGINS = [
     "https://hotelreservationsystem-backend.vercel.app/"
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "http://*:3000",
 ]
 
 ROOT_URLCONF = "hotel_project.urls"
@@ -67,3 +70,12 @@ SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 STATIC_URL = "static/"
 USE_TZ = False
 CORS_ALLOW_ALL_ORIGINS = True
+
+# Email Configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
