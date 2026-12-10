@@ -7,7 +7,9 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-4p9t1s6ar+suqb38m9l97k9w41+7e$&)3=lhbao637ykcjd9sa"
 DEBUG = True
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [
+    "hotelreservationsystem-backend.vercel.app/"
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',         
@@ -32,6 +34,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
+    "https://hotelreservationsystem-backend.vercel.app/"
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]

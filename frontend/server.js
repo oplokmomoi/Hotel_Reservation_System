@@ -1,23 +1,26 @@
 const express = require("express");
 const path = require("path");
-const http = require("http");
+const https = require("https");
 
 const app = express();
 
 // Forward API requests to Django
 app.use("/api", (req, res) => {
   const options = {
-    hostname: "localhost",
-    port: 8000,
+    hostname: "hotelreservationsystem-backend.vercel.app/",
+    port: 443,
     path: req.originalUrl,
     method: req.method,
     headers: {
       ...req.headers,
-      host: "localhost:8000",
+      host: "hotelreservationsystem-backend.vercel.app/",
     },
   };
 
-  const proxy = http.request(options, (djangoRes) => {
+  delete options.headers.connection;
+  delete options.headers["content-length"];
+
+  const proxy = https.request(options, (djangoRes) => {
     res.writeHead(djangoRes.statusCode, djangoRes.headers);
     djangoRes.pipe(res);
   });
@@ -62,6 +65,8 @@ app.get("/rating", (req, res)=>{
 })
 
 // Start server
-app.listen(3000, "0.0.0.0", () => {
-  console.log("Frontend on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", ()=>{
+  console.log(`Frontend running on port ${PORT}`);
 });

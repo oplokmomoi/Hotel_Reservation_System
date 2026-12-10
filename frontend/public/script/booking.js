@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "/api";
 
 const params = new URLSearchParams(window.location.search);
 let saved = {};
@@ -56,7 +56,7 @@ async function fetchAndRenderRooms() {
       children: String(children),
     });
 
-    const res = await fetch(`${API_BASE}/api/rooms/search?${query.toString()}`);
+    const res = await fetch(`${API_BASE}/rooms/search?${query.toString()}`);
     if (!res.ok) throw new Error("Failed to fetch rooms");
 
     const data = await res.json();
