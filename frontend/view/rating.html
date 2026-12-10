@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Rate Our Rooms</title>
+  <link rel="stylesheet" href="/style/style.css">
+</head>
+<body>
+
+  <h1>Rate Your Stay</h1>
+
+  <form id="rating-form">
+    <label for="room-select">Room:</label>
+    <select id="room-select" name="room">
+      <option value="standard">Standard Room</option>
+      <option value="deluxe">Deluxe Room</option>
+      <option value="family">Family Room</option>
+      <option value="executive">Executive Suite</option>
+    </select>
+
+    <div id="star-input">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+
+    <input type="hidden" id="rating-value" name="rating" value="0">
+    <button type="submit">Submit Rating</button>
+    <p id="rating-status"></p>
+  </form>
+
+  <a href="/">Back to home</a>
+
+  <script src="/script/rating.js"></script>
+</body>
+</html>
