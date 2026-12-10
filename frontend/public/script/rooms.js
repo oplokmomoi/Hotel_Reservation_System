@@ -1,4 +1,4 @@
-const API_BASE = "https://hotelreservationsystem-backend.vercel.app/";
+const API_BASE = "/api";
 
 const params = new URLSearchParams(window.location.search);
 let saved = {};
@@ -63,9 +63,9 @@ async function loadRooms() {
       children: String(children),
     });
 
-    const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
+    //const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
 
-    const res = await fetch(`${baseUrl}/api/rooms/search/?${query.toString()}`, {
+    const res = await fetch(`${API_BASE}/rooms/search/?${query.toString()}`, {
       method: "GET",
       credentials: "same-origin",
     });
