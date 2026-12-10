@@ -8,7 +8,7 @@ const app = express();
 app.use("/api", (req, res) => {
   const options = {
     hostname: "hotelreservationsystem-backend.vercel.app/",
-    port: 8000,
+    port: 443,
     path: req.originalUrl,
     method: req.method,
     headers: {
@@ -65,6 +65,8 @@ app.get("/rating", (req, res)=>{
 })
 
 // Start server
-app.listen(3000, "0.0.0.0", () => {
-  console.log("Frontend on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", ()=>{
+  console.log(`Frontend running on port ${PORT}`);
 });
