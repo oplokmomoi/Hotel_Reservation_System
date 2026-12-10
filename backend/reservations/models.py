@@ -37,6 +37,9 @@ class Availability(models.Model):
 
 class Receipt(models.Model):
     guest_name = models.CharField(max_length=100)
+    email = models.EmailField(default="") 
+    phone = models.CharField(max_length=20, default="")
+    address = models.TextField(default="")
     room = models.ForeignKey(Room, on_delete=models.CASCADE)
     check_in_date = models.DateField()
     check_out_date = models.DateField()
@@ -45,3 +48,12 @@ class Receipt(models.Model):
     
     def __str__(self):
         return f"Receipt #{self.id} - {self.guest_name} (Room {self.room.room_number})"
+
+# THIS IS NOW OUTSIDE THE RECEIPT CLASS
+class Rating(models.Model):
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name='ratings')
+    stars = models.IntegerField(default=5)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.room.room_type.name} - {self.stars} Stars"
