@@ -1,4 +1,5 @@
 from django.db.models import Avg
+from datetime import date, datetime
 from datetime import date
 
 from django.http import JsonResponse
@@ -15,9 +16,26 @@ from .models import Room, Receipt, RoomType, Rating
 
 def rooms_view(request):
     service = HotelService(request.session)
+
+    rooms_ctx = [{
+        "number": r.number,
+        "room_type": r.room_type,
+        "nightly_rate": r.nightly_rate,
+        "pricing_note": r.pricing_note,
+        "bookings": r.bookings,
+    } for r in service.rooms]
+
+    bookings_ctx = [{
+        "guest": {"name": rc.guest_name},
+        "room": {"number": rc.room.room_number},
+        "check_in": rc.check_in_date,
+        "check_out": rc.check_out_date,
+        "total": rc.total_amount,
+    } for rc in Receipt.objects.select_related("room").order_by("-created_at")]
+
     return render(request, "reservations/rooms.html", {
-        "rooms": service.rooms,
-        "bookings": service.bookings,
+        "rooms": rooms_ctx,
+        "bookings": bookings_ctx,
     })
 
 def book_view(request):
@@ -35,12 +53,14 @@ def book_view(request):
                 data.get("room_number"),
                 data.get("check_in"),
                 data.get("check_out"),
+                email=data.get("email", ""),
+                phone=data.get("phone", ""),
             )
-        except HotelError as error:        
+        except HotelError as error:
             context["error"] = error.message
-            context["form"] = data         
+            context["form"] = data
         else:
-            return redirect("summary", index=len(service.bookings) - 1)
+            return redirect("rooms")
     return render(request, "reservations/book.html", context)
 
 def summary_view(request, index):
@@ -59,7 +79,6 @@ def reset_view(request):
 
 # --- API VIEWS (endpoints) ---
 
-# 1. Fetch Rooms (for rooms.html and frontend JS)
 @csrf_exempt
 def api_get_rooms(request):
     if request.method == "GET":
@@ -75,45 +94,31 @@ def api_get_rooms(request):
                 "available": avail.status == 'Available' if avail else True
             })
 
-# 2. Create Booking (for form.html)
 @csrf_exempt
 def api_book_room(request):
     if request.method == "POST":
         try:
             data = json.loads(request.body)
-            
-            # Get all fields from the checkout form
+
             guest_name = data.get("guest_name")
             room_number = data.get("room_number")
             check_in = data.get("check_in")
             check_out = data.get("check_out")
             email = data.get("email", "")
             phone = data.get("phone", "")
-            address = data.get("address", "")
+            address = data.get("address", "") # <-- GET ADDRESS
 
-            # 1. Use HotelService to validate
             service = HotelService(request.session)
-            booking = service.book_room(guest_name, room_number, check_in, check_out)
-
-            # 2. Get the Room from DB
-            django_room = Room.objects.get(room_number=str(room_number))
-
-            # 3. Save the Receipt to the database with the new fields
-            Receipt.objects.create(
-                guest_name=guest_name,
-                email=email,
-                phone=phone,
-                address=address,
-                room=django_room,
-                check_in_date=check_in,
-                check_out_date=check_out,
-                total_amount=booking.total
+            # Pass address to service (we will update service.py next)
+            booking = service.book_room(
+                guest_name, room_number, check_in, check_out,
+                email=email, phone=phone, address=address
             )
 
             return JsonResponse({
                 "status": "success",
                 "message": "Booking confirmed!",
-                "booking": booking.to_dict()
+                "booking": booking.to_dict(),
             }, status=201)
 
         except HotelError as e:
@@ -123,7 +128,6 @@ def api_book_room(request):
 
     return JsonResponse({"error": "Only POST allowed"}, status=405)
 
-# 3. Get Booking by Reference (for form.html confirmation)
 @csrf_exempt
 def api_get_booking(request, ref):
     if request.method == "GET":
@@ -140,7 +144,6 @@ def api_get_booking(request, ref):
             return JsonResponse({"error": "Booking not found"}, status=404)
     return JsonResponse({"error": "Only GET allowed"}, status=405)
 
-# 4. Submit a Rating (for rating.html)
 @csrf_exempt
 def api_submit_rating(request):
     if request.method == "POST":
@@ -159,7 +162,6 @@ def api_submit_rating(request):
             return JsonResponse({"error": str(e)}, status=500)
     return JsonResponse({"error": "Only POST allowed"}, status=405)
 
-# 5. Get Room Stats for Explore Page (Availability + Average Rating)
 @csrf_exempt
 def api_room_stats(request):
     if request.method == "GET":
@@ -181,4 +183,44 @@ def api_room_stats(request):
             })
             
         return JsonResponse(stats, safe=False)
+    return JsonResponse({"error": "Only GET allowed"}, status=405)
+
+@csrf_exempt
+def api_check_availability(request):
+    if request.method == "GET":
+        check_in_str = request.GET.get("checkin") or request.GET.get("check_in")
+        check_out_str = request.GET.get("checkout") or request.GET.get("check_out")
+
+        if not check_in_str or not check_out_str:
+            return JsonResponse({"available_rooms": []})
+
+        try:
+            check_in = datetime.strptime(check_in_str, "%Y-%m-%d").date()
+            check_out = datetime.strptime(check_out_str, "%Y-%m-%d").date()
+        except ValueError:
+            return JsonResponse({"error": "Invalid date format"}, status=400)
+
+        # Find booked rooms
+        booked_rooms = Receipt.objects.filter(
+            check_in_date__lt=check_out,
+            check_out_date__gt=check_in
+        ).values_list('room__room_number', flat=True)
+
+        # Get available rooms
+        available = Room.objects.exclude(room_number__in=booked_rooms)
+
+        # Send back full room details so the frontend can render it
+        data = []
+        for room in available:
+            data.append({
+                "id": room.room_id,
+                "number": room.room_number,
+                "type": room.room_type.name,
+                "price": float(room.room_type.base_price),
+                "available": True,
+                "capacity": 2 # Fake capacity so the frontend accepts it
+            })
+
+        return JsonResponse(data, safe=False)
+    
     return JsonResponse({"error": "Only GET allowed"}, status=405)

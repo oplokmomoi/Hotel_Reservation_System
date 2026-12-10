@@ -1,6 +1,6 @@
+from datetime import timedelta
 from .exceptions import InvalidGuestError, InvalidRoomError
 from .validator import StayValidator
-
 
 class Guest:
     def __init__(self, name):
@@ -23,6 +23,7 @@ class Room:
 
     room_type = "Room"
     pricing_note = "Flat nightly rate"
+    WEEKEND_SURCHARGE = 0.20  # 20% extra for Friday & Saturday
 
     def __init__(self, number, nightly_rate):
         self._number = number
@@ -58,29 +59,44 @@ class Room:
     def add_booking(self, booking):
         self._bookings.append(booking)
 
-    def calculate_rate(self, nights):
-        return round(self._nightly_rate * nights, 2)
+    def calculate_rate(self, check_in, check_out):
+        """
+        Calculates the total by looping through each night.
+        Applies a 20% surcharge for Friday (4) and Saturday (5).
+        """
+        total = 0.0
+        current_date = check_in
+        while current_date < check_out:
+            night_rate = self._nightly_rate
+            # 4 = Friday, 5 = Saturday
+            if current_date.weekday() in (4, 5):
+                night_rate *= (1 + self.WEEKEND_SURCHARGE)
+            total += night_rate
+            current_date += timedelta(days=1)
+        return round(total, 2)
 
 
 class StandardRoom(Room):
     room_type = "Standard"
-    pricing_note = "10% off for stays of 7+ nights"
+    pricing_note = "Weekend +20% | 10% off for stays of 7+ nights"
 
-    def calculate_rate(self, nights):          # overrides Room
-        total = super().calculate_rate(nights)
+    def calculate_rate(self, check_in, check_out):
+        total = super().calculate_rate(check_in, check_out)
+        nights = (check_out - check_in).days
         if nights >= 7:
-            total *= 0.90
+            total *= 0.90  # 10% discount for 7+ nights
         return round(total, 2)
 
 
 class DeluxeRoom(Room):
     room_type = "Deluxe"
     SERVICE_CHARGE = 0.12
-    pricing_note = "+12% service charge"
+    pricing_note = "Weekend +20% | +12% service charge"
 
-    def calculate_rate(self, nights):          # overrides Room
-        total = super().calculate_rate(nights)
-        return round(total * (1 + self.SERVICE_CHARGE), 2)
+    def calculate_rate(self, check_in, check_out):
+        total = super().calculate_rate(check_in, check_out)
+        total *= (1 + self.SERVICE_CHARGE)  # Add 12% service charge
+        return round(total, 2)
 
 
 class Booking:
@@ -97,7 +113,7 @@ class Booking:
     @property
     def total(self):
         # Polymorphism: same call, different result per room type.
-        return self.room.calculate_rate(self.nights)
+        return self.room.calculate_rate(self.check_in, self.check_out)
 
     def to_dict(self):
         """Plain data so it can be saved in the Django session."""

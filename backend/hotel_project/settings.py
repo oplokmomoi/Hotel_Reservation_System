@@ -63,3 +63,7 @@ SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 STATIC_URL = "static/"
 USE_TZ = False
 CORS_ALLOW_ALL_ORIGINS = True
+
+# --- EMAIL CONFIGURATION (FOR TESTING) ---
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'reservations@grandhotel.com'
