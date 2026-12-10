@@ -181,4 +181,8 @@ def api_room_stats(request):
             })
             
         return JsonResponse(stats, safe=False)
+<<<<<<< HEAD
     return JsonResponse({"error": "Only GET allowed"}, status=405)
+=======
+    return JsonResponse({"error": "Only GET allowed"}, status=405)
+>>>>>>> 0933764c9a37fb6344f9d47766d0cfc7a94e5f65

@@ -5,5 +5,6 @@ frontend/package.json
 frontend/server.js
 db.sqlite3
 .env
-__pycache__/
+backend/reservations/__pycache__/
+backend/hotel_project/__pycache__/
 *.pyc
