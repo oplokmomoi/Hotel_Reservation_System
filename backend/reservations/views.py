@@ -1,3 +1,4 @@
+from django.db.models import Avg
 from datetime import date
 from django.shortcuts import redirect, render
 from django.http import JsonResponse
@@ -7,6 +8,7 @@ import json
 from .exceptions import HotelError
 from .service import HotelService
 from .models import Room, Receipt
+from .models import Room, Receipt, RoomType, Rating
 
 # --- HTML VIEWS ---
 
@@ -137,4 +139,47 @@ def api_get_booking(request, ref):
             })
         except Receipt.DoesNotExist:
             return JsonResponse({"error": "Booking not found"}, status=404)
+    return JsonResponse({"error": "Only GET allowed"}, status=405)
+
+# 4. Submit a Rating (for rating.html)
+@csrf_exempt
+def api_submit_rating(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            room_type_name = data.get("room_type") 
+            stars = int(data.get("stars", 5))
+
+            room = Room.objects.filter(room_type__name__iexact=room_type_name).first()
+            if not room:
+                return JsonResponse({"error": "Room type not found"}, status=404)
+
+            Rating.objects.create(room=room, stars=stars)
+            return JsonResponse({"status": "success", "message": "Rating submitted!"}, status=201)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+    return JsonResponse({"error": "Only POST allowed"}, status=405)
+
+# 5. Get Room Stats for Explore Page (Availability + Average Rating)
+@csrf_exempt
+def api_room_stats(request):
+    if request.method == "GET":
+        stats = []
+        room_types = RoomType.objects.all()
+        
+        for rt in room_types:
+            available_count = Room.objects.filter(
+                room_type=rt, 
+                availability__status='Available'
+            ).count()
+            
+            avg_rating = Rating.objects.filter(room__room_type=rt).aggregate(Avg('stars'))['stars__avg']
+            
+            stats.append({
+                "type": rt.name.lower(), 
+                "available_count": available_count,
+                "average_rating": round(avg_rating, 1) if avg_rating else 0.0
+            })
+            
+        return JsonResponse(stats, safe=False)
     return JsonResponse({"error": "Only GET allowed"}, status=405)
