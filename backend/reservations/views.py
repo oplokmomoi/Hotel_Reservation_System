@@ -1,5 +1,7 @@
 from django.db.models import Avg
 from datetime import date
+
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -72,8 +74,6 @@ def api_get_rooms(request):
                 "price": float(room.room_type.base_price),
                 "available": avail.status == 'Available' if avail else True
             })
-        return JsonResponse(data, safe=False)
-    return JsonResponse({"error": "Only GET allowed"}, status=405)
 
 # 2. Create Booking (for form.html)
 @csrf_exempt
