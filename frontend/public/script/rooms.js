@@ -63,7 +63,9 @@ async function loadRooms() {
       children: String(children),
     });
 
-    const res = await fetch(`${API_BASE}/api/rooms/search/?${query.toString()}`, {
+    const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
+
+    const res = await fetch(`${baseUrl}/api/rooms/search/?${query.toString()}`, {
       method: "GET",
       credentials: "same-origin",
     });
@@ -99,22 +101,22 @@ async function loadRooms() {
           );
           const total = Number(room.total ?? nightlyRate * nights);
 
-          const checkoutUrl = new URL("/checkout", window.location.origin);
-          checkoutUrl.searchParams.set("roomId", String(roomId));
-          checkoutUrl.searchParams.set("roomName", roomName);
-          checkoutUrl.searchParams.set("checkin", checkin);
-          checkoutUrl.searchParams.set("checkout", checkout);
-          checkoutUrl.searchParams.set("adults", String(adults));
-          checkoutUrl.searchParams.set("children", String(children));
-          checkoutUrl.searchParams.set("nights", String(nights));
-          checkoutUrl.searchParams.set("total", String(total));
+          const roomUrl = new URL("/checkout", window.location.origin);
+          roomUrl.searchParams.set("roomId", String(roomId));
+          roomUrl.searchParams.set("roomName", roomName);
+          roomUrl.searchParams.set("checkin", checkin);
+          roomUrl.searchParams.set("checkout", checkout);
+          roomUrl.searchParams.set("adults", String(adults));
+          roomUrl.searchParams.set("children", String(children));
+          roomUrl.searchParams.set("nights", String(nights));
+          roomUrl.searchParams.set("total", String(total));
 
           return `
             <article class="room-card">
               <h3>${roomName}</h3>
               <p>${description}</p>
               <p><strong>₱${nightlyRate.toLocaleString()}</strong> / night · <span>Total (${nights} ${nights === 1 ? "night" : "nights"}): ₱${total.toLocaleString()}</span></p>
-              <a class="select-room-btn" href="${checkoutUrl.pathname}${checkoutUrl.search}">
+              <a class="select-room-btn" href="${roomUrl.pathname}${roomUrl.search}">
                 Select room
               </a>
             </article>
