@@ -184,9 +184,6 @@ def api_room_stats(request):
             
         return JsonResponse(stats, safe=False)
     
-    return JsonResponse({"error": "Only GET allowed"}, status=405)
-
-
 @csrf_exempt
 def api_check_availability(request):
     if request.method == "GET":
@@ -226,4 +223,3 @@ def api_check_availability(request):
         return JsonResponse(data, safe=False)
     
     return JsonResponse({"error": "Only GET allowed"}, status=405)
-
