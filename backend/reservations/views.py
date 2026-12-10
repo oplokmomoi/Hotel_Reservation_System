@@ -7,7 +7,6 @@ import json
 
 from .exceptions import HotelError
 from .service import HotelService
-from .models import Room, Receipt
 from .models import Room, Receipt, RoomType, Rating
 
 # --- HTML VIEWS ---
