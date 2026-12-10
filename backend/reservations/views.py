@@ -2,7 +2,6 @@ from datetime import date
 
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
-
 from .exceptions import HotelError
 from .service import HotelService
 from .validator import StayValidator
