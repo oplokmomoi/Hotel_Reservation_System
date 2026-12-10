@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:5000";
+const API_BASE = "https://hotelreservationsystem-backend.vercel.app/";
 
 const params = new URLSearchParams(window.location.search);
 let saved = {};
