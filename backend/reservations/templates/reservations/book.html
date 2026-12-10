@@ -31,8 +31,7 @@
     <select id="room_number" name="room_number" required>
       <option value="">-- Select a room --</option>
       {% for room in rooms %}
-      <option value="{{ room.number }}" data-room-num="{{ room.number }}" {% if
-        form.room_number==room.number|stringformat:"d" %}selected{% endif %}>
+      <option value="{{ room.number }}" data-room-num="{{ room.number }}" {% if form.room_number == room.number|stringformat:"d" %}selected{% endif %}>
         {{ room.number }} - {{ room.room_type }} (₱{{ room.nightly_rate|floatformat:2 }}/night)
       </option>
       {% endfor %}

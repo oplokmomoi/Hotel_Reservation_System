@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "";
 
 const params = new URLSearchParams(window.location.search);
 let saved = {};
@@ -65,7 +65,7 @@ async function loadRooms() {
 
     const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
 
-    const res = await fetch(`${baseUrl}/api/rooms/search/?${query.toString()}`, {
+    const res = await fetch(`/api/rooms/search/?${query.toString()}`, {
       method: "GET",
       credentials: "same-origin",
     });

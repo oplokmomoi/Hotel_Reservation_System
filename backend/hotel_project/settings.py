@@ -1,4 +1,8 @@
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-4p9t1s6ar+suqb38m9l97k9w41+7e$&)3=lhbao637ykcjd9sa"
@@ -30,8 +34,6 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "http://%2A:3000/",
-    "http://*:3000",
 ]
 
 ROOT_URLCONF = "hotel_project.urls"
@@ -66,6 +68,11 @@ STATIC_URL = "static/"
 USE_TZ = False
 CORS_ALLOW_ALL_ORIGINS = True
 
-# --- EMAIL CONFIGURATION (FOR TESTING) ---
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'reservations@grandhotel.com'
+# Email Configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
