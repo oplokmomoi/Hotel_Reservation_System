@@ -57,6 +57,10 @@ app.get("/explore", (req, res)=>{
   res.sendFile(path.join(__dirname, "view", "explore.html"));
 });
 
+app.get("/rating", (req, res)=>{
+  res.sendFile(path.join(__dirname, "view", "rating.html"));
+})
+
 // Start server
 app.listen(3000, "0.0.0.0", () => {
   console.log("Frontend on http://localhost:3000");

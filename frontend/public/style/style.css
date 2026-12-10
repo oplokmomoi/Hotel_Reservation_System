@@ -1236,6 +1236,21 @@ footer {
     margin-top: auto;
 }
 
+.select-room-btn {
+    padding: 12px 28px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.select-room-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
 /* when Room is unavaliabled */
 .result-card.is-full .result-photo,
 .result-card.is-full h2,
