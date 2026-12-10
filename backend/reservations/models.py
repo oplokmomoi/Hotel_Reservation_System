@@ -37,6 +37,11 @@ class Availability(models.Model):
 
 class Receipt(models.Model):
     guest_name = models.CharField(max_length=100)
+    # --- NEW FIELDS FOR THE CHECKOUT FORM ---
+    email = models.EmailField(default="") 
+    phone = models.CharField(max_length=20, default="")
+    address = models.TextField(default="")
+    # ---------------------------------------
     room = models.ForeignKey(Room, on_delete=models.CASCADE)
     check_in_date = models.DateField()
     check_out_date = models.DateField()
