@@ -1,23 +1,26 @@
 const express = require("express");
 const path = require("path");
-const http = require("http");
+const https = require("https");
 
 const app = express();
 
 // Forward API requests to Django
 app.use("/api", (req, res) => {
   const options = {
-    hostname: "https://hotelreservationsystem-backend.vercel.app/",
+    hostname: "hotelreservationsystem-backend.vercel.app/",
     port: 8000,
     path: req.originalUrl,
     method: req.method,
     headers: {
       ...req.headers,
-      host: "https://hotelreservationsystem-backend.vercel.app/",
+      host: "hotelreservationsystem-backend.vercel.app/",
     },
   };
 
-  const proxy = http.request(options, (djangoRes) => {
+  delete options.headers.connection;
+  delete options.headers["content-length"];
+
+  const proxy = https.request(options, (djangoRes) => {
     res.writeHead(djangoRes.statusCode, djangoRes.headers);
     djangoRes.pipe(res);
   });
