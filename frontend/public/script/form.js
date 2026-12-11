@@ -142,7 +142,8 @@ if (form) {
     payload.children = stayInfo.children;
 
     try {
-      const response = await fetch("https://hotelreservationsystem-backend.vercel.app/api/book/", {
+      //"https://hotelreservationsystem-backend.vercel.app/api/book/"
+      const response = await fetch("https://localhost:3000/api/book/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
