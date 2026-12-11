@@ -49,8 +49,7 @@ def rooms_view(request):
 
 
 def book_view(request):
-    return redirect("https://hotelreservationsystem-frontend.vercel.app/booking")
-
+    return redirect("http://localhost:3000/booking")
 
 def summary_view(request, index):
     service = HotelService(request.session)
