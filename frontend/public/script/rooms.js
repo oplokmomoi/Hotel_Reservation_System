@@ -62,13 +62,7 @@ async function loadRooms() {
       adults: String(adults),
       children: String(children),
     });
-
-    //const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
-
-    const res = await fetch(`${API_BASE}/rooms/search/?${query.toString()}`, {
-      method: "GET",
-      credentials: "same-origin",
-    });
+ 
     if (!res.ok) throw new Error("Failed to load rooms");
 
     const data = await res.json();
@@ -101,7 +95,7 @@ async function loadRooms() {
           );
           const total = Number(room.total ?? nightlyRate * nights);
 
-          const roomUrl = new URL("/checkout", window.location.origin);
+          const roomUrl = new URL("/form", window.location.origin);
           roomUrl.searchParams.set("roomId", String(roomId));
           roomUrl.searchParams.set("roomName", roomName);
           roomUrl.searchParams.set("checkin", checkin);
