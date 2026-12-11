@@ -48,6 +48,11 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = ["https://hotelreservationsystem-backend.vercel.app"]
+
+FRONTEND_URL = os.environ.get("https://hotelreservationsystem-backend.vercel.app", "http://localhost:3000")
+
 ROOT_URLCONF = "hotel_project.urls"
 
 TEMPLATES = [
