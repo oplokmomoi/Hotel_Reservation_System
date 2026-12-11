@@ -1,10 +1,7 @@
+venv/
 backend/venv/
 frontend/node_modules/
-frontend/package-lock.json
-frontend/package.json
-frontend/server.js
 db.sqlite3
-# .env e apil nalang  nako bahalag naay personal information
-backend/reservations/__pycache__/
-backend/hotel_project/__pycache__/
+.env
+**/__pycache__/
 *.pyc

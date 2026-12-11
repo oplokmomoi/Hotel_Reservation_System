@@ -77,12 +77,7 @@ class HotelService:
         booking = Booking(guest, room, check_in, check_out)
         django_room = DjangoRoom.objects.get(room_number=str(room.number))
 
-        avail, created = Availability.objects.get_or_create(room=django_room)
-        avail.status = 'Booked'
-        avail.save()
-
-        # SAVE ADDRESS HERE
-        Receipt.objects.create(
+        receipt = Receipt.objects.create(
             guest_name=guest_name,
             email=email,
             phone=phone,
@@ -92,28 +87,30 @@ class HotelService:
             check_out_date=check_out,
             total_amount=booking.total,
         )
+        booking.receipt_id = receipt.id
 
-        # Send Email Confirmation (kept from your friend's code)
+        # Email is optional: a failed email must not break a saved booking
         if email:
-            subject = f"Booking Confirmed - Room {room.number}"
-            message = (
-                f"Dear {guest_name},\n\n"
-                f"Your booking at the Grand Hotel is confirmed!\n\n"
-                f"Details:\n"
-                f"Room: {room.number} ({room.room_type})\n"
-                f"Check-in: {check_in.strftime('%B %d, %Y')}\n"
-                f"Check-out: {check_out.strftime('%B %d, %Y')}\n"
-                f"Nights: {booking.nights}\n"
-                f"Total Price: ₱{booking.total:.2f}\n\n"
-                f"Thank you for choosing us. We look forward to your stay!"
-            )
-            send_mail(
-                subject,
-                message,
-                'reservations@grandhotel.com',
-                [email],
-                fail_silently=False,
-            )
+            try:
+                send_mail(
+                    f"Booking Confirmed - Room {room.number}",
+                    (
+                        f"Dear {guest_name},\n\n"
+                        f"Your booking at the Grand Hotel is confirmed!\n\n"
+                        f"Details:\n"
+                        f"Room: {room.number} ({room.room_type})\n"
+                        f"Check-in: {check_in.strftime('%B %d, %Y')}\n"
+                        f"Check-out: {check_out.strftime('%B %d, %Y')}\n"
+                        f"Nights: {booking.nights}\n"
+                        f"Total Price: ₱{booking.total:.2f}\n\n"
+                        f"Thank you for choosing us. We look forward to your stay!"
+                    ),
+                    'reservations@grandhotel.com',
+                    [email],
+                    fail_silently=False,
+                )
+            except Exception:
+                pass
 
         room.add_booking(booking)
         self._bookings.append(booking)

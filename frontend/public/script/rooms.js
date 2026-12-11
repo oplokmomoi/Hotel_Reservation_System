@@ -1,5 +1,4 @@
 const API_BASE = "http://127.0.0.1:8000/api";
-//const API_BASE = "/api"
 
 const params = new URLSearchParams(window.location.search);
 let saved = {};
