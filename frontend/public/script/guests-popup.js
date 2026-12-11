@@ -137,7 +137,7 @@ if (guestsPop) {
       const maxChildren = getMaxChildrenForAdults(activeRoomType, adults);
       children = Math.min(maxChildren, Math.max(MIN_CHILDREN, children + delta));
     }
-
+      
     renderGuests();
   });
 }
