@@ -66,6 +66,10 @@ app.get("/rating", (req, res)=>{
   res.sendFile(path.join(__dirname, "view", "rating.html"));
 })
 
+app.get("/summary", (req, res) => {
+  res.sendFile(path.join(__dirname, "view", "summary.html"));
+});
+
 // Start server
 const PORT = process.env.PORT || 3000;
 
