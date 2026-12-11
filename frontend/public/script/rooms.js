@@ -62,10 +62,19 @@ async function loadRooms() {
       adults: String(adults),
       children: String(children),
     });
- 
-    if (!res.ok) throw new Error("Failed to load rooms");
 
-    const data = await res.json();
+    const baseUrl = API_BASE.endsWith("/") ? API_BASE.slice(0, -1) : API_BASE;
+    const res = await fetch(`${baseUrl}/rooms/search/?${query.toString()}`, {
+      method: "GET",
+      credentials: "same-origin",
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      throw new Error(data.error || data.message || `Failed to load rooms (${res.status})`);
+    }
+
     const rooms = Array.isArray(data) ? data : data.rooms || [];
 
     if (rooms.length === 0) {
@@ -120,7 +129,7 @@ async function loadRooms() {
     }
   } catch (err) {
     if (resultsNote) {
-      resultsNote.textContent = "Could not load rooms right now. Please try again.";
+      resultsNote.textContent = err.message || "Could not load rooms right now. Please try again.";
       resultsNote.hidden = false;
     }
   }

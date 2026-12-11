@@ -7,13 +7,15 @@ const app = express();
 // Forward API requests to Django
 app.use("/api", (req, res) => {
   const options = {
-    hostname: "hotelreservationsystem-backend.vercel.app",
+    //hostname: "hotelreservationsystem-backend.vercel.app",
+    hostname: "localhost:3000",
     port: 443,
     path: req.originalUrl,
     method: req.method,
     headers: {
       ...req.headers,
-      host: "hotelreservationsystem-backend.vercel.app",
+      //host: "hotelreservationsystem-backend.vercel.app",
+      host: "localhost:3000"
     },
   };
 

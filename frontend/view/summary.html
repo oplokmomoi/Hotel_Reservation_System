@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+
+  <div class="success">Booking confirmed!</div>
+  <h2>Booking Summary</h2>
+  <table>
+    <tr>
+      <th>Guest</th>
+      <td id="guest-name"></td>
+    </tr>
+    <tr>
+      <th>Room</th>
+      <td id="room-number"></td>
+    </tr>
+    <tr>
+      <th>Check-in</th>
+      <td id="check-in"></td>
+    </tr>
+    <tr>
+      <th>Check-out</th>
+      <td id="check-out"></td>
+    </tr>
+    <tr>
+      <th>Nights</th>
+      <td id="nights"></td>
+    </tr>
+    <tr>
+      <th>Rate / night</th>
+      <td id="rate-per-night"></td>
+    </tr>
+    <tr>
+      <th>Pricing rule</th>
+      <td id="pricing-rule"></td>
+    </tr>
+    <tr>
+      <th>Estimated total</th>
+      <td><strong></strong></td>
+    </tr>
+  </table>
+  <p><a href="{% url 'rooms' %}">Back to rooms</a></p>
+</body>
+
+</html>
