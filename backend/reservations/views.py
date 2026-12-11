@@ -47,9 +47,10 @@ def rooms_view(request):
         },
     )
 
+from django.conf import settings
 
 def book_view(request):
-    return redirect("http://localhost:3000/booking")
+    return redirect(f"{settings.http://localhost:3000/booking}/booking")
 
 def summary_view(request, index):
     service = HotelService(request.session)
@@ -91,47 +92,34 @@ def api_get_rooms(request):
 
 @csrf_exempt
 def api_book_room(request):
-    if request.method == "POST":
-        try:
-            data = json.loads(request.body)
+    if request.method != "POST":
+        return JsonResponse({"error": "Only POST allowed"}, status=405)
+    try:
+        d = json.loads(request.body)
+        guest_name = f"{d.get('fname', '')} {d.get('lname', '')}".strip() or d.get("guest_name")
+        room = Room.objects.get(room_id=d.get("roomId"))
+        address = ", ".join(filter(None, [
+            d.get("address1"), d.get("address2"),
+            d.get("city"), d.get("zip"), d.get("country"),
+        ]))
 
-            # Handle both single 'guest_name' and separate 'fname'/'lname'
-            guest_name = data.get("guest_name")
-            if not guest_name:
-                fname = data.get("fname", "").strip()
-                lname = data.get("lname", "").strip()
-                guest_name = f"{fname} {lname}".strip()
-
-            room_number = data.get("room_number") or data.get("roomId")
-            check_in = data.get("check_in")
-            check_out = data.get("check_out")
-            email = data.get("email", "")
-            phone = data.get("phone", "")
-            address = data.get("address", "")
-
-            service = HotelService(request.session)
-            booking = service.book_room(
-                guest_name,
-                room_number,
-                check_in,
-                check_out,
-                email=email,
-                phone=phone,
-                address=address,
-            )
-            return JsonResponse(
-                {
-                    "status": "success",
-                    "message": "Booking confirmed!",
-                    "booking": booking.to_dict(),
-                },
-                status=201,
-            )
-        except HotelError as e:
-            return JsonResponse({"status": "error", "message": e.message}, status=400)
-        except Exception as e:
-            return JsonResponse({"status": "error", "message": str(e)}, status=500)
-    return JsonResponse({"error": "Only POST allowed"}, status=405)
+        service = HotelService(request.session)
+        booking = service.book_room(
+            guest_name, room.room_number,
+            d.get("checkin"), d.get("checkout"),
+            email=d.get("email", ""), phone=d.get("phone", ""), address=address,
+        )
+        return JsonResponse({
+            "status": "success",
+            "bookingRef": booking.receipt_id,
+            "booking": booking.to_dict(),
+        }, status=201)
+    except Room.DoesNotExist:
+        return JsonResponse({"errors": {"email": "Room not found."}}, status=404)
+    except HotelError as e:
+        return JsonResponse({"errors": {"email": e.message}}, status=400)
+    except Exception as e:
+        return JsonResponse({"errors": {"email": str(e)}}, status=500)
 
 
 @csrf_exempt

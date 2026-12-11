@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import dj_database_url
 
 try:
     from dotenv import load_dotenv
@@ -9,15 +10,10 @@ except ImportError:
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-4p9t1s6ar+suqb38m9l97k9w41+7e$&)3=lhbao637ykcjd9sa"
-DEBUG = True
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key")
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-# CORS
-ALLOWED_HOSTS = [
-    "hotelreservationsystem-backend.vercel.app",
-    "127.0.0.1",
-    "localhost",
-]
+ALLOWED_HOSTS = [".vercel.app", "127.0.0.1", "localhost"]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -33,25 +29,23 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    "corsheaders.middleware.CorsMiddleware",
 ]
 
-# CORS 
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+
 CORS_ALLOWED_ORIGINS = [
-    "https://hotelreservationsystem-backend.vercel.app",
+    FRONTEND_URL,
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
-
 CORS_ALLOW_CREDENTIALS = True
-CSRF_TRUSTED_ORIGINS = ["https://hotelreservationsystem-backend.vercel.app"]
-
-FRONTEND_URL = os.environ.get("https://hotelreservationsystem-backend.vercel.app", "http://localhost:3000")
+CSRF_TRUSTED_ORIGINS = [FRONTEND_URL]
 
 ROOT_URLCONF = "hotel_project.urls"
 
@@ -72,20 +66,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "hotel_project.wsgi.application"
 
-# Database (local SQLite for testing)
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+    )
 }
+
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 USE_TZ = False
-CORS_ALLOW_ALL_ORIGINS = True
 
-# --- EMAIL CONFIGURATION ---
+# --- EMAIL ---
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
